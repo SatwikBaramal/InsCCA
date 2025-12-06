@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SatwikVault - Text Encryption Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <h1>SatwikVault</h1>
+            </div>
+            <p class="tagline">Transform your text with classic & modern encryption</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <div class="select-wrapper">
+                    <label for="algorithm">Algorithm</label>
+                    <select id="algorithm">
+                        <optgroup label="Classic Ciphers">
+                            <option value="caesar">Caesar Cipher (Shift 3)</option>
+                            <option value="rot13">ROT13</option>
+                            <option value="vigenere">Vigenère Cipher</option>
+                            <option value="atbash">Atbash Cipher</option>
+                        </optgroup>
+                        <optgroup label="Modern Encoding">
+                            <option value="base64">Base64</option>
+                            <option value="hex">Hexadecimal</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="algorithm-info" id="algorithmInfo">
+                    <span class="info-icon">ⓘ</span>
+                    <span class="info-text">Shifts each letter by 3 positions in the alphabet</span>
+                </div>
+                <label class="toggle-wrapper">
+                    <input type="checkbox" id="showSteps">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">Show Steps</span>
+                </label>
+            </div>
+
+            <div class="workspace">
+                <div class="panel input-panel">
+                    <div class="panel-header">
+                        <h2>Input</h2>
+                        <button class="btn-icon" id="clearInput" title="Clear">✕</button>
+                    </div>
+                    <textarea 
+                        id="inputText" 
+                        placeholder="Enter your text here..."
+                        spellcheck="false"
+                    ></textarea>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="encryptBtn">
+                        <span class="btn-icon-left">🔒</span>
+                        Encrypt
+                    </button>
+                    <button class="btn btn-secondary" id="decryptBtn">
+                        <span class="btn-icon-left">🔓</span>
+                        Decrypt
+                    </button>
+                    <button class="btn btn-swap" id="swapBtn" title="Swap input and output">
+                        ⇅
+                    </button>
+                </div>
+
+                <div class="panel output-panel">
+                    <div class="panel-header">
+                        <h2>Output</h2>
+                        <button class="btn-icon" id="copyOutput" title="Copy to clipboard">📋</button>
+                    </div>
+                    <textarea 
+                        id="outputText" 
+                        placeholder="Result will appear here..."
+                        readonly
+                        spellcheck="false"
+                    ></textarea>
+                </div>
+            </div>
+
+            <!-- Step-by-Step Visualization -->
+            <div class="visualization-panel" id="visualizationPanel">
+                <div class="viz-header">
+                    <h3>Step-by-Step Transformation</h3>
+                    <div class="viz-controls">
+                        <button class="btn-icon" id="replayAnimation" title="Replay animation">↻</button>
+                    </div>
+                </div>
+                
+                <div class="viz-content">
+                    <!-- Animated Character Display -->
+                    <div class="char-animation-container" id="charAnimationContainer">
+                        <div class="char-display">
+                            <div class="char-row original" id="originalChars"></div>
+                            <div class="char-arrow">↓</div>
+                            <div class="char-row result" id="resultChars"></div>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Table -->
+                    <div class="viz-table-wrapper">
+                        <table class="viz-table" id="vizTable">
+                            <thead>
+                                <tr>
+                                    <th>Char</th>
+                                    <th>Position</th>
+                                    <th>Calculation</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vizTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="viz-empty" id="vizEmpty">
+                    <p>Enable "Show Steps" and encrypt some text to see the visualization</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with vanilla HTML, CSS & JavaScript</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast">Copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
