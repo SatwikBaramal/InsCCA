@@ -732,5 +732,7 @@ function initializeEventListeners() {
 document.addEventListener('DOMContentLoaded', () => {
     initializeEventListeners();
     updateAlgorithmInfo();
+    // Initialize visualization panel state (enabled by default)
+    toggleVisualizationPanel();
 });
 
